@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sahuarosolucionesti.com/sitemap.xml
