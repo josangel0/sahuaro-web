@@ -28,7 +28,15 @@ const call = async (options, ms) => {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
   try { return await fetch(API, { ...options, signal: stop.signal }); } finally { clearTimeout(timer); }
 };
+const tip = document.querySelector('.chat-tip');
+const hideTip = () => { tip.hidden = true; try { sessionStorage.setItem('sahuaro-globo', '1'); } catch {} };
+let seen = false;
+try { seen = sessionStorage.getItem('sahuaro-globo'); } catch {}
+if (!seen) setTimeout(() => { if (!chat.open && !checked) tip.hidden = false; }, 4000);
+document.querySelector('.chat-tip-close').addEventListener('click', hideTip);
 const open = async () => {
+  hideTip();
+  if (document.body.classList.contains('menu-open')) document.querySelector('.menu').click();
   chat.showModal(); field.focus();
   if (checked) return;
   checked = true;
